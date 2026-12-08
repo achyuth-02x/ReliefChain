@@ -1,0 +1,54 @@
+{
+  "name": "relief-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "tsx src/db/cli.ts migrate",
+    "seed": "tsx src/db/cli.ts seed",
+    "db:reset": "tsx src/db/cli.ts reset",
+    "chain:sync": "tsx src/db/cli.ts chain-sync",
+    "test": "vitest run",
+    "chain:reanchor": "tsx src/db/cli.ts chain-reanchor"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@supabase/supabase-js": "2.120.0",
+    "bcryptjs": "3.0.3",
+    "cors": "2.8.6",
+    "dotenv": "17.4.2",
+    "ethers": "6.17.0",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.0",
+    "jpeg-js": "0.4.4",
+    "jsonwebtoken": "9.0.3",
+    "multer": "2.5.0",
+    "pg": "8.23.1",
+    "pngjs": "7.0.0",
+    "socket.io": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/multer": "2.3.0",
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "@types/pngjs": "6.0.5",
+    "@types/supertest": "7.2.1",
+    "socket.io-client": "4.8.4",
+    "supertest": "7.3.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

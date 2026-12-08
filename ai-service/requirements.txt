@@ -1,0 +1,8 @@
+# Core AI service (always required). Lightweight: no GPU or model download needed.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9
+pillow>=10.4
+numpy>=1.26
+opencv-python-headless>=4.10
+pydantic>=2.7,<3

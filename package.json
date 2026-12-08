@@ -1,0 +1,33 @@
+{
+  "name": "reliefchain-disaster-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI, GIS and Blockchain based disaster damage detection, victim prioritisation and transparent relief resource tracking",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:ai": "node scripts/ai.mjs setup",
+    "demo": "node scripts/demo.mjs",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:ai": "node scripts/ai.mjs run",
+    "chain:node": "npm --prefix blockchain run node",
+    "chain:deploy": "npm --prefix blockchain run deploy:local",
+    "chain:sync": "npm --prefix backend run chain:sync",
+    "chain:reanchor": "npm --prefix backend run chain:reanchor",
+    "db:migrate": "npm --prefix backend run migrate",
+    "db:seed": "npm --prefix backend run seed",
+    "db:reset": "npm --prefix backend run db:reset",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:contracts && npm run test:ai",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "test:contracts": "npm --prefix blockchain test",
+    "test:ai": "node scripts/ai.mjs test",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "check": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5"
+  }
+}

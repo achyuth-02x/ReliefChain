@@ -1,0 +1,4 @@
+# Optional: enables the pretrained CLIP vision-language model (zero-shot).
+# Downloads ~600 MB of model weights from Hugging Face on first start.
+torch>=2.3
+transformers>=4.44
